@@ -32,10 +32,12 @@ jobs:
 
       - name: Package KernelSU Next module
         run: |
-          mkdir -p module_pkg
-          cp module.prop customize.sh bootanimation.zip module_pkg/
-          cd module_pkg
-          zip -r ../poco_f6_earth_bootanim_ksu.zip .
+          ls -la
+          test -f module.prop
+          test -f customize.sh
+          test -f bootanimation.zip
+          zip -j poco_f6_earth_bootanim_ksu.zip module.prop customize.sh bootanimation.zip
+          unzip -l poco_f6_earth_bootanim_ksu.zip
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
